@@ -1,0 +1,30 @@
+modules = ["java-graalvm22.3", "nodejs-20", "python-3.12"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["jdk21"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Build Mekanism"
+
+[[workflows.workflow]]
+name = "Build Mekanism"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "JAVA_HOME=/nix/store/k95pqfzyvrna93hc9a4cg5csl7l4fh0d-openjdk-21.0.7+6 ./gradlew build --no-daemon"
+
+[workflows.workflow.metadata]
+outputType = "console"
